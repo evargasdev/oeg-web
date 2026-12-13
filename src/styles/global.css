@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-	--color-oeg-purple: #7c3aed;
-	--color-oeg-dark: #5b21b6;
+	--color-oeg-purple: #5b2c83;
+	--color-oeg-dark: #1f2937;
 	--color-oeg-light: #f3e8ff;
 	--color-oeg-pale: #ede9fe;
-	--color-oeg-ink: #111827;
+	--color-oeg-ink: #1f2937;
 	--color-oeg-copy: #374151;
 	--color-oeg-muted: #4b5563;
 	--color-oeg-border: #e5e7eb;
 	--color-oeg-surface: #f9fafb;
 	--color-oeg-bone: #f8f9fa;
-	--font-sans: Inter, "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+	--color-oeg-white: #ffffff;
+	--color-oeg-manglar: #0f766e;
+	--color-oeg-amber: #b45309;
+	--font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-editorial: "Lora", Georgia, serif;
 }
 
 @layer base {
@@ -21,5 +25,65 @@
 
 	body {
 		@apply bg-white font-sans text-oeg-copy antialiased;
+		line-height: 1.65;
 	}
+
+	h1,
+	h2 {
+		font-family: "Lora", Georgia, serif;
+	}
+
+	h1 {
+		line-height: 1.2;
+	}
+
+	h2 {
+		line-height: 1.3;
+	}
+
+	h3,
+	h4 {
+		line-height: 1.4;
+	}
+
+	p {
+		max-width: 75ch;
+	}
+
+	a,
+	button,
+	input,
+	select,
+	textarea {
+		transition-duration: 160ms;
+	}
+
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible,
+	[tabindex]:focus-visible {
+		outline: 2px solid var(--color-oeg-purple);
+		outline-offset: 2px;
+	}
+
+	::selection {
+		background: #ede9fe;
+		color: #1f2937;
+	}
+}
+
+.rounded-2xl {
+	border-radius: 12px;
+}
+
+span.inline-flex.rounded-full,
+button.rounded-full {
+	border-radius: 6px;
+}
+
+blockquote {
+	border-left: 4px solid #5b2c83;
+	padding: 0.25rem 0 0.25rem 1.25rem;
 }

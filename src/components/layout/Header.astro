@@ -1,0 +1,144 @@
+---
+import {
+  IconBooks,
+  IconChevronRight,
+  IconHome,
+  IconMenu2,
+  IconMessages,
+  IconMicroscope,
+  IconTargetArrow,
+  IconTool,
+  IconUsers,
+  IconX,
+} from "@tabler/icons-astro";
+
+const nav = [
+  { label: "Inicio", href: "/", icon: IconHome },
+  { label: "Quiénes somos", href: "/quienes-somos", icon: IconUsers },
+  { label: "Qué hacemos", href: "/que-hacemos", icon: IconTargetArrow },
+  { label: "Investigación", href: "/investigacion", icon: IconMicroscope },
+  { label: "Herramientas", href: "/herramientas", icon: IconTool },
+  { label: "Repositorio", href: "/repositorio", icon: IconBooks },
+  { label: "Voces y memorias", href: "/voces-y-memorias", icon: IconMessages },
+];
+---
+
+<header
+  id="site-header"
+  class="group sticky top-0 z-50 border-b border-oeg-border bg-white/95 backdrop-blur"
+>
+  <div class="mx-auto flex h-19 w-[calc(100%-2rem)] max-w-7xl items-center justify-between gap-4">
+    <a
+      class="flex min-w-0 items-center gap-2.5"
+      href="/"
+      aria-label="Ir al inicio"
+    >
+      <span class="grid size-11 shrink-0 place-items-center rounded-xl text-[0.82rem] font-extrabold text-oeg-dark">
+        <img src="/images/logo-oeg.png" />
+      </span>
+      <span class="grid min-w-0">
+        <strong class="text-lg leading-tight text-oeg-purple font-editorial">
+          Observatorio de Estudios de Género
+        </strong>
+      </span>
+    </a>
+
+    <nav
+      class="hidden items-center gap-4 xl:flex"
+      aria-label="Navegación principal"
+    >
+      {nav.map(({ label, href, icon: Icon }) => (
+        <a
+          class="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-oeg-copy transition-colors hover:text-oeg-purple"
+          href={href}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      id="menu-open"
+      class="grid size-11 shrink-0 place-items-center rounded-xl border border-oeg-border bg-white text-oeg-purple transition hover:bg-oeg-surface xl:hidden"
+      type="button"
+      aria-label="Abrir menú de navegación"
+    >
+      <IconMenu2 size={23} stroke={1.75} />
+    </button>
+  </div>
+
+  <div>
+    <dialog
+      id="mobile-menu"
+      class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-slate-950/40 xl:hidden"
+    >
+      <div class="border-b border-oeg-border bg-white shadow-xl">
+        <!-- Barra superior replicada dentro del dialog para mantener el botón X en el mismo lugar -->
+        <div class="mx-auto flex h-19 w-[calc(100%-2rem)] max-w-7xl items-center justify-between">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl text-[0.82rem] font-extrabold text-oeg-dark">
+            <img src="/images/logo-oeg.png" />
+          </span>
+          <span class="text-sm font-bold text-oeg-ink">Menú de navegación</span>
+          <button
+            id="menu-close"
+            class="grid size-11 place-items-center rounded-xl border border-oeg-border bg-white text-oeg-purple hover:bg-oeg-surface"
+            type="button"
+            aria-label="Cerrar menú de navegación"
+          >
+            <IconX size={23} stroke={1.75} />
+          </button>
+        </div>
+
+        <nav
+          class="mx-auto max-h-[calc(100dvh-76px)] w-[calc(100%-2rem)] max-w-7xl overflow-y-auto pb-6"
+          aria-label="Navegación móvil"
+        >
+          {nav.map(({ label, href, icon: Icon }) => (
+            <a
+              class="flex min-h-14.5 items-center justify-between border-b border-oeg-border px-1 text-[0.95rem] font-semibold text-oeg-ink transition-colors hover:bg-oeg-surface"
+              href={href}
+            >
+              <span class="flex items-center gap-3">
+                <Icon size={20} stroke={1.7} class="text-oeg-purple" />
+                {label}
+              </span>
+              <IconChevronRight
+                size={18}
+                stroke={1.7}
+                class="text-oeg-purple"
+              />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </dialog>
+  </div>
+</header>
+
+<style is:global>
+  body:has(#mobile-menu[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById(
+    "mobile-menu",
+  ) as HTMLDialogElement | null;
+
+  document
+    .getElementById("menu-open")
+    ?.addEventListener("click", () => dialog?.showModal());
+  document
+    .getElementById("menu-close")
+    ?.addEventListener("click", () => dialog?.close());
+
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog || (e.target as Element).closest("a"))
+      dialog.close();
+  });
+
+  window.matchMedia("(min-width: 1280px)").addEventListener("change", (e) => {
+    if (e.matches && dialog?.open) dialog.close();
+  });
+</script>
