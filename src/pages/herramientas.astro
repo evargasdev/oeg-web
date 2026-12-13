@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  IconArrowUpRight,
+  IconChartAreaLine,
+  IconShieldLock,
+  IconUsers,
+} from "@tabler/icons-astro";
+---
+
+<BaseLayout
+  title="Herramientas interactivas"
+  description="Herramientas digitales del Observatorio de Estudios de Género"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Herramientas interactivas
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Desarrollamos herramientas digitales que promueven la participación, la
+        reflexión y la construcción colectiva de conocimiento en el campo de los
+        estudios de género.
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="flex min-h-[400px] flex-col items-start rounded-2xl border border-oeg-border p-6 sm:p-8">
+          <div class="mb-7 grid size-[52px] place-items-center rounded-xl bg-oeg-light text-oeg-dark">
+            <IconUsers size={24} stroke={1.7} />
+          </div>
+          <p class="mb-2 text-sm font-bold uppercase tracking-[0.12em] text-oeg-purple">
+            Test interactivo
+          </p>
+          <h2 class="mb-4 text-2xl font-bold text-oeg-ink">
+            Las mujeres en el trabajo turístico
+          </h2>
+          <p class="flex-1">
+            Permite a las trabajadoras del sector turístico en Playa del Carmen
+            autoevaluar sus condiciones laborales a partir de cinco dimensiones:
+            laboral, discriminación, violencias, cuidados y corresponsabilidad,
+            y salud.
+          </p>
+          <a
+            class="mt-3 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-oeg-purple bg-oeg-purple px-[18px] font-bold text-white transition hover:bg-oeg-dark"
+            href="https://test.observatoriodegenero.mx"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Abrir test <IconArrowUpRight size={18} stroke={1.75} />
+          </a>
+        </article>
+        <article class="flex min-h-[400px] flex-col items-start rounded-2xl border border-oeg-border bg-oeg-surface p-6 sm:p-8">
+          <div class="mb-7 grid size-[52px] place-items-center rounded-xl bg-oeg-light text-oeg-dark">
+            <IconChartAreaLine size={24} stroke={1.7} />
+          </div>
+          <p class="mb-2 text-sm font-bold uppercase tracking-[0.12em] text-oeg-purple">
+            Cartografía colectiva
+          </p>
+          <h2 class="mb-4 text-2xl font-bold text-oeg-ink">
+            Cartografía de las violencias
+          </h2>
+          <p class="flex-1">
+            Herramienta de mapeo colectivo e interactivo para visibilizar los
+            tipos, ámbitos y manifestaciones de las violencias contra las
+            mujeres y su distribución territorial.
+          </p>
+          <span class="mt-3 inline-flex min-h-[46px] items-center justify-center rounded-xl border border-oeg-border bg-white px-[18px] font-bold text-oeg-muted">
+            Próximamente
+          </span>
+        </article>
+      </div>
+      <p class="mx-auto mt-7 max-w-[820px] rounded-xl border-l-4 border-oeg-amber bg-oeg-bone px-5 py-4 text-left text-sm text-oeg-muted">
+        <IconShieldLock
+          class="mr-1 inline-block align-[-4px] text-oeg-purple"
+          size={18}
+          stroke={1.7}
+        />
+        La información generada se sistematiza y pone a disposición del público
+        mediante estadísticas, gráficas y cartografías interactivas,
+        garantizando la confidencialidad y la protección de los datos
+        personales.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

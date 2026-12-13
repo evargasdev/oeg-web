@@ -1,0 +1,202 @@
+---
+import { IconExternalLink, IconMail } from "@tabler/icons-astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+const team = [
+  {
+    initials: "AM",
+    name: "Dra. Alma Ivonne Marín Marín",
+    affiliation: "Profesora investigadora · UQROO · Campus Playa del Carmen",
+    bio: "Licenciada en Turismo, maestra y doctora en Ciencias Ambientales. Mi trabajo de investigación se desarrolla desde perspectivas críticas y feministas.",
+    lines: [
+      "Turismo, género y feminismos",
+      "Estudios socioambientales del turismo",
+      "Metodologías participativas",
+    ],
+    email: "aimarin@uqroo.edu.mx",
+    orcid: "https://orcid.org/0000-0002-2574-6592",
+    scholar: "https://scholar.google.com/citations?user=Jd4kH1IAAAAJ&hl=es",
+  },
+  {
+    initials: "MH",
+    name: "Dra. María del Pilar Hernández Limonchi",
+    affiliation: "Profesora investigadora · UQROO · Campus Playa del Carmen",
+    bio: "Licenciada en Derecho, maestra en Administración Pública y doctora en Ciencias Sociales. Mi trabajo de investigación se desarrolla desde el enfoque sociojurídico con perspectiva de género.",
+    lines: ["Género y Derecho Social"],
+    email: "mp.hernandez.limonchi@uqroo.edu.mx",
+    orcid: "https://orcid.org/0000-0001-6432-7502",
+    scholar: "https://scholar.google.ru/citations?user=XtM5fEUAAAAJ&hl=th",
+  },
+];
+---
+
+<BaseLayout
+  title="Quiénes somos"
+  description="Acerca del Observatorio de Estudios de Género y su equipo"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Quiénes somos
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Un espacio colaborativo de investigación y divulgación orientado a la
+        generación de conocimiento sobre las violencias y desigualdades de
+        género en sus distintas expresiones, dentro y fuera del territorio de
+        Quintana Roo.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] items-center gap-8">
+      <div>
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Acerca del observatorio
+        </p>
+        <h2 class="mb-4 text-3xl font-bold tracking-[-0.02em] text-oeg-ink">
+          Investigación situada y transformadora
+        </h2>
+        <p>
+          El Observatorio de Estudios de Género (OEG) es un espacio colaborativo
+          de investigación y divulgación que se orienta a la generación de
+          conocimiento sobre las violencias y desigualdades de género en sus
+          distintas expresiones, dentro y fuera del territorio de Quintana Roo.
+          A través de metodologías participativas e innovadoras, buscamos
+          sistematizar, analizar y compartir la información generada, así como
+          experiencias que contribuyan a la toma de decisiones y al diseño de
+          políticas públicas en materia de igualdad y no discriminación.
+        </p>
+        <br />
+        <p>
+          Desde diversas perspectivas feministas, la interseccionalidad y el
+          enfoque en derechos humanos, busca visibilizar las problemáticas,
+          experiencias, resistencias y transformaciones sociales relacionadas
+          con el género, reconociendo la diversidad sociocultural, económica y
+          territorial que caracteriza a México.
+        </p>
+        <br />
+        <p>
+          El OEG concibe la producción de conocimiento como una herramienta para
+          la transformación social, por lo que promueve el diálogo horizontal
+          entre la academia, las organizaciones de la sociedad civil, las
+          comunidades y el gobierno.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-oeg-border bg-oeg-surface py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <article class="rounded-2xl border border-oeg-border bg-white p-6">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Misión
+        </p>
+        <p class="m-0">
+          Promover la generación de conocimiento sobre violencias y
+          desigualdades en el campo de los estudios de género mediante la
+          investigación, divulgación, formación y vinculación social, desde
+          perspectivas críticas, feministas y territoriales, con enfoque
+          interseccional y en derechos humanos, con la finalidad de contribuir
+          al reconocimiento de las diversidades, la igualdad sustantiva y la
+          justicia social.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-oeg-border bg-white p-6">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Visión
+        </p>
+        <p class="m-0">
+          Consolidarse como un referente en el campo de los estudios de género,
+          reconocido por su rigor académico, su carácter interdisciplinario, la
+          producción colectiva de conocimiento y su compromiso con la
+          transformación social, fortaleciendo el diálogo horizontal entre la
+          academia y la sociedad.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-oeg-border bg-white p-6 md:col-span-2 xl:col-span-1">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Objetivo
+        </p>
+        <p class="m-0">
+          Generar, sistematizar, analizar y divulgar conocimiento en el campo de
+          los estudios de género, desde perspectivas críticas, feministas,
+          interdisciplinarias, interseccionales y territoriales, mediante
+          procesos de investigación, formación, divulgación y vinculación social
+          que contribuyan a la comprensión de las realidades y relaciones de
+          género, la igualdad sustantiva, la garantía de los derechos humanos y
+          la transformación social.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <div class="mb-[30px]">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Equipo
+        </p>
+        <h2 class="text-3xl font-bold tracking-[-0.02em] text-oeg-ink">
+          Perfil académico
+        </h2>
+      </div>
+      <div class="grid gap-5 xl:grid-cols-2">
+        {team.map((person) => (
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-oeg-border bg-white">
+            <header class="grid grid-cols-[96px_1fr] items-center gap-5 p-6">
+              <div class="grid size-24 place-items-center rounded-xl bg-gray-100 font-extrabold text-oeg-dark">
+                {person.initials}
+              </div>
+              <div>
+                <h3 class="mb-1 font-bold text-oeg-ink">{person.name}</h3>
+                <p class="m-0 text-xs text-oeg-muted">{person.affiliation}</p>
+              </div>
+            </header>
+            <hr class="border-0 border-t border-oeg-border" />
+            <div class="flex-1 p-6">
+              <h4 class="mb-2 text-sm font-semibold text-oeg-ink">
+                Perfil académico
+              </h4>
+              <p>{person.bio}</p>
+              <h4 class="mt-5 mb-2 text-sm font-semibold text-oeg-ink">
+                Líneas de investigación
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {person.lines.map((line) => (
+                  <span class="inline-flex rounded-full bg-oeg-light px-3 py-1.5 text-xs font-semibold text-oeg-dark">
+                    {line}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <footer class="flex flex-wrap gap-x-4 gap-y-2 border-t border-oeg-border bg-oeg-surface px-6 py-4 text-xs font-bold text-oeg-dark">
+              <a
+                class="inline-flex items-center gap-1.5 hover:text-oeg-purple"
+                href={`mailto:${person.email}`}
+              >
+                <IconMail size={16} stroke={1.7} />
+                Correo institucional
+              </a>
+              <a
+                class="inline-flex items-center gap-1.5 hover:text-oeg-purple"
+                href={person.orcid}
+                target="_blank"
+                rel="noreferrer"
+              >
+                ORCID <IconExternalLink size={15} stroke={1.7} />
+              </a>
+              <a
+                class="inline-flex items-center gap-1.5 hover:text-oeg-purple"
+                href={person.scholar}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Académico <IconExternalLink size={15} stroke={1.7} />
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

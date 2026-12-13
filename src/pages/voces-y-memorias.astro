@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { IconArrowUpRight, IconCamera, IconMail } from "@tabler/icons-astro";
+---
+
+<BaseLayout
+  title="Voces y memorias"
+  description="Relatos, saberes y memorias desde los territorios de Quintana Roo"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Voces y memorias de Quintana Roo
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Experiencias, saberes y formas de habitar el territorio desde el género.
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] items-center">
+      <div>
+        <h2 class="mb-4 text-3xl font-bold text-oeg-ink">
+          Comparte tu experiencia
+        </h2>
+        <p>
+          Voces y memorias de Quintana Roo es un espacio abierto a personas que
+          deseen compartir, desde sus propias experiencias de vida, saberes,
+          memorias y reflexiones sobre cómo el género atraviesa las distintas
+          formas de vivir, sentir, habitar y construir los territorios.
+        </p>
+        <br />
+        <p>
+          A través de este espacio, buscamos visibilizar la diversidad de
+          experiencias relacionadas con las identidades, los feminismos, las
+          masculinidades, las desigualdades, las violencias, los cuidados, las
+          maternidades, el trabajo, las migraciones, los saberes ancestrales,
+          las prácticas comunitarias, las resistencias y las relaciones con la
+          naturaleza, entre otras temáticas vinculadas con el género.
+        </p>
+        <br />
+        <p>
+          Reconocemos que todas las personas tienen experiencias y saberes
+          valiosos que compartir. Por ello, invitamos a escribir desde las
+          propias vivencias, trayectorias, identidades y contextos, mediante
+          textos que podrán estar acompañados de fotografías, ilustraciones u
+          otros recursos visuales.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-oeg-border bg-oeg-surface py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] gap-5 md:grid-cols-3">
+      {[
+        { label: "Crónica", title: "Espacio para relato comunitario" },
+        { label: "Memoria", title: "Espacio para fotografía y texto" },
+        { label: "Testimonio", title: "Espacio para voz territorial" },
+      ].map((story) => (
+        <article class="overflow-hidden rounded-2xl border border-oeg-border bg-white p-3">
+          <div class="mb-4 grid min-h-[220px] place-items-center rounded-xl border border-dashed border-violet-300 bg-[linear-gradient(135deg,#f3f4f6,#ede9fe)] text-oeg-dark">
+            <IconCamera size={26} stroke={1.5} />
+          </div>
+          <p class="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-oeg-purple">
+            {story.label}
+          </p>
+          <h3 class="mb-3 font-bold text-oeg-ink">{story.title}</h3>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] items-center gap-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
+      <div>
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Participa
+        </p>
+        <h2 class="mb-4 text-3xl font-bold text-oeg-ink">
+          Envía tu contribución
+        </h2>
+        <p>
+          Los textos recibidos estarán sujetos a un proceso de revisión
+          editorial por parte del equipo del Observatorio previo a su
+          publicación. En caso de incorporar fotografías, ilustraciones u otros
+          recursos visuales, deberá reconocerse su autoría y contar con los
+          permisos correspondientes para su publicación.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-oeg-border p-6">
+        <h3 class="mb-4 font-bold text-oeg-ink">Contacto editorial</h3>
+        <a
+          class="mb-4 block font-bold text-oeg-ink hover:text-oeg-purple"
+          href="mailto:aimarin@uqroo.edu.mx"
+        >
+          <span class="inline-flex items-center gap-2">
+            Dra. Alma Ivonne Marín Marín <IconMail size={17} stroke={1.7} />
+          </span>
+          <span class="block text-sm font-normal text-oeg-dark">
+            aimarin@uqroo.edu.mx
+          </span>
+        </a>
+        <a
+          class="block font-bold text-oeg-ink hover:text-oeg-purple"
+          href="mailto:mp.hernandez.limonchi@uqroo.edu.mx"
+        >
+          <span class="inline-flex items-center gap-2">
+            Dra. María del Pilar Hernández Limonchi{" "}
+            <IconMail size={17} stroke={1.7} />
+          </span>
+          <span class="block text-sm font-normal text-oeg-dark">
+            mp.hernandez.limonchi@uqroo.edu.mx
+          </span>
+        </a>
+        <a
+          class="mt-5 inline-flex items-center gap-1 text-sm font-bold text-oeg-dark hover:text-oeg-purple"
+          href="mailto:aimarin@uqroo.edu.mx"
+        >
+          Enviar correo <IconArrowUpRight size={17} stroke={1.7} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

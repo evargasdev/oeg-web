@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Investigación"
+  description="Proyectos en curso y concluidos del Observatorio de Estudios de Género"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Investigación
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Proyectos interdisciplinarios situados en los territorios de Quintana
+        Roo y sus procesos de desigualdad y transformación.
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <div
+        class="inline-flex flex-wrap gap-1.5 rounded-xl border border-oeg-border bg-oeg-surface p-1.5"
+        role="tablist"
+        aria-label="Filtrar proyectos"
+      >
+        <button
+          id="tab-current"
+          class="rounded-lg bg-white px-3.5 py-2.5 text-sm font-bold text-oeg-dark shadow-sm ring-1 ring-oeg-border"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-current"
+          data-target="panel-current"
+        >
+          Proyectos en curso
+        </button>
+        <button
+          id="tab-completed"
+          class="rounded-lg px-3.5 py-2.5 text-sm font-bold text-oeg-muted hover:text-oeg-dark"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-completed"
+          data-target="panel-completed"
+        >
+          Proyectos concluidos
+        </button>
+      </div>
+	  
+      <div
+        id="panel-current"
+        class="mt-6 rounded-2xl border border-oeg-border p-6 sm:p-8"
+        role="tabpanel"
+        aria-labelledby="tab-current"
+      >
+        <p class="inline-flex rounded-full bg-oeg-light px-3 py-1.5 text-xs font-semibold text-oeg-dark">
+          Proyecto en curso
+        </p>
+        <h2 class="mt-5 mb-7 max-w-full text-2xl font-bold text-oeg-ink sm:text-3xl">
+          El sector turístico y la igualdad de oportunidades y de trato
+        </h2>
+        <h3 class="mb-2 font-bold text-oeg-ink">Objetivo</h3>
+        <p class="max-w-full">
+          Identificar prácticas de discriminación laboral que enfrentan las
+          trabajadoras del sector turístico, específicamente de los centros de
+          hospedaje, en Playa del Carmen; comprender sus causas y efectos, y
+          distinguir prácticas que promuevan la igualdad de oportunidades y de
+          trato entre trabajadoras y trabajadores.
+        </p>
+      </div>
+
+      <div
+        id="panel-completed"
+        class="mt-6 hidden rounded-2xl border border-dashed border-violet-300 bg-oeg-surface px-6 py-12 text-center"
+        role="tabpanel"
+        aria-labelledby="tab-completed"
+        aria-hidden="true"
+      >
+        <h2 class="mb-2 text-2xl font-bold text-oeg-ink">
+          Aún no hay proyectos publicados
+        </h2>
+        <p class="m-0">
+          Próximamente podremos consultar aquí los proyectos concluidos y sus
+          resultados.
+        </p>
+      </div>
+    </div>
+
+  </section>
+</BaseLayout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[role='tab']");
+  const panels = document.querySelectorAll<HTMLElement>("[role='tabpanel']");
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.classList.toggle("bg-white", selected);
+        item.classList.toggle("text-oeg-dark", selected);
+        item.classList.toggle("shadow-sm", selected);
+        item.classList.toggle("ring-1", selected);
+        item.classList.toggle("ring-oeg-border", selected);
+        item.classList.toggle("text-oeg-muted", !selected);
+      });
+      panels.forEach((panel) => {
+        const selected = panel.id === tab.dataset.target;
+        panel.classList.toggle("hidden", !selected);
+        panel.setAttribute("aria-hidden", String(!selected));
+      });
+    }),
+  );
+</script>

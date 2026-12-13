@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { IconFileTypePdf, IconSearch } from "@tabler/icons-astro";
+---
+
+<BaseLayout
+  title="Repositorio digital"
+  description="Publicaciones, informes técnicos y tesis del Observatorio de Estudios de Género"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Repositorio digital
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Consulta publicaciones, informes técnicos, tesis y materiales de
+        divulgación del OEG.
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <form
+        class="grid gap-3 rounded-2xl border border-oeg-border p-3 sm:grid-cols-[auto_1fr_auto] sm:items-center"
+        role="search"
+      >
+        <label class="px-1.5 text-sm font-bold text-oeg-ink" for="search">
+          Buscar en el repositorio
+        </label>
+        <input
+          class="min-h-11 rounded-lg border border-oeg-border px-3 outline-none placeholder:text-oeg-muted focus:border-oeg-purple focus:ring-2 focus:ring-oeg-pale"
+          id="search"
+          type="search"
+          placeholder="Título, autor o tema..."
+        />
+        <button
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oeg-purple px-4 font-bold text-white transition hover:bg-oeg-dark"
+          type="submit"
+        >
+          <IconSearch size={18} stroke={1.75} />
+          Buscar
+        </button>
+      </form>
+      <div
+        class="my-6 flex flex-wrap gap-2"
+        aria-label="Filtros de tipo de documento"
+      >
+        <button
+          class="rounded-full border border-oeg-pale bg-oeg-light px-3 py-2 text-xs font-bold text-oeg-dark"
+          type="button"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+        <button
+          class="rounded-full border border-oeg-border bg-white px-3 py-2 text-xs font-bold text-oeg-copy hover:border-violet-300"
+          type="button"
+          aria-pressed="false"
+        >
+          Publicaciones
+        </button>
+        <button
+          class="rounded-full border border-oeg-border bg-white px-3 py-2 text-xs font-bold text-oeg-copy hover:border-violet-300"
+          type="button"
+          aria-pressed="false"
+        >
+          Informes técnicos
+        </button>
+        <button
+          class="rounded-full border border-oeg-border bg-white px-3 py-2 text-xs font-bold text-oeg-copy hover:border-violet-300"
+          type="button"
+          aria-pressed="false"
+        >
+          Tesis
+        </button>
+      </div>
+      <div class="rounded-2xl border border-oeg-border p-6 text-center">
+        <div class="mb-6 grid min-h-[220px] place-items-center rounded-2xl border border-dashed border-violet-300 bg-[linear-gradient(135deg,#f3f4f6,#ede9fe)] p-6 text-sm font-bold text-oeg-dark">
+          <span>
+            <IconFileTypePdf class="mx-auto mb-2" size={30} stroke={1.5} />
+            Espacio para documentos PDF
+            <br />
+            Publicaciones y resultados
+          </span>
+        </div>
+        <h2 class="mb-2 text-2xl font-bold text-oeg-ink">
+          Repositorio en integración
+        </h2>
+        <p class="m-0">
+          Próximamente podrás buscar, filtrar y descargar aquí los documentos
+          disponibles.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

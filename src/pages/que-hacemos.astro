@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  IconArrowRight,
+  IconMicroscope,
+  IconSchool,
+  IconSpeakerphone,
+  IconUsersGroup,
+} from "@tabler/icons-astro";
+const areas = [
+  {
+    number: "01",
+    title: "Investigación",
+    description:
+      "Desarrollamos proyectos de investigación interdisciplinarios en el campo de los estudios de género y feminismos.",
+    href: "/investigacion",
+    icon: IconMicroscope,
+  },
+  {
+    number: "02",
+    title: "Formación",
+    description:
+      "Promovemos espacios de aprendizaje, reflexión crítica y sensibilización mediante cursos, talleres, seminarios y otras actividades en materia de género y feminismo.",
+    href: "/voces-y-memorias",
+    icon: IconSchool,
+  },
+  {
+    number: "03",
+    title: "Divulgación",
+    description:
+      "Socializamos el conocimiento científico y la información mediante publicaciones, informes, infografías, recursos digitales y materiales accesibles para la sociedad en general.",
+    href: "/repositorio",
+    icon: IconSpeakerphone,
+  },
+  {
+    number: "04",
+    title: "Vinculación social",
+    description:
+      "Impulsamos el diálogo, la colaboración y la construcción colectiva de conocimiento con instituciones académicas, lorganizaciones de la sociedad civil, comunidades y gobierno. ",
+    href: "/vinculacion",
+    icon: IconUsersGroup,
+  },
+];
+---
+
+<BaseLayout
+  title="Qué hacemos"
+  description="Áreas de investigación, formación, divulgación y vinculación social del OEG"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Qué hacemos
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        En el OEG desarrollamos acciones orientadas a la generación, análisis,
+        construcción colectiva del conocimiento, así como a la socialización de
+        la información, a través de cuatro áreas de trabajo:
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] gap-5 md:grid-cols-2">
+      {areas.map((area) => {
+        const Icon = area.icon;
+        return (
+          <article class="flex min-h-[280px] flex-col rounded-2xl border border-oeg-border p-7">
+            <span class="text-xs font-extrabold text-oeg-purple">
+              {area.number}
+            </span>
+            <Icon class="mt-7 text-oeg-purple" size={26} stroke={1.7} />
+            <h2 class="mt-4 mb-3 text-2xl font-bold text-oeg-ink">
+              {area.title}
+            </h2>
+            <p class="mb-6">{area.description}</p>
+            <a
+              class="mt-auto inline-flex items-center gap-1 text-sm font-bold text-oeg-dark hover:text-oeg-purple"
+              href={area.href}
+            >
+              Conocer más <IconArrowRight size={17} stroke={1.7} />
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
