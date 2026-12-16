@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  IconArrowRight,
+  IconBuildingCommunity,
+  IconHeartHandshake,
+} from "@tabler/icons-astro";
+---
+
+<BaseLayout
+  title="Formación"
+  description="Cursos, talleres, seminarios y otras actividades del Observatorio de Estudios de Género"
+>
+  <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <h1 class="mb-4 text-4xl font-bold tracking-[-0.025em] text-oeg-ink">
+        Formación
+      </h1>
+      <p class="max-w-[700px] text-lg leading-relaxed">
+        Promovemos espacios de aprendizaje, reflexión crítica y sensibilización
+        mediante cursos, talleres, seminarios y otras actividades en materia de
+        género y feminismo.
+      </p>
+    </div>
+  </section>
+  <section class="py-12 sm:py-[72px]">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
+      <div class="mb-[30px]">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Materiales de apyoo
+        </p>
+        <h2 class="text-3xl font-bold text-oeg-ink">
+          Cursos, talleres y seminarios
+        </h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {[{ title: "Taller" }, { title: "Curso" }, { title: "Seminario" }].map(
+          (partner) => (
+            <article class="rounded-2xl border border-oeg-border p-4">
+              <div class="mb-[18px] grid min-h-[180px] place-items-center rounded-xl border border-dashed border-violet-300 bg-[linear-gradient(135deg,#f3f4f6,#ede9fe)] text-sm font-bold text-oeg-dark">
+                <IconBuildingCommunity size={27} stroke={1.5} />
+                <span>Material de Apoyo</span>
+              </div>
+              <h3 class="mb-2 font-bold text-oeg-ink">{partner.title}</h3>
+              <p class="m-0 text-sm">Proximamente.</p>
+            </article>
+          ),
+        )}
+      </div>
+    </div>
+  </section>
+  <!-- <section class="border-y border-oeg-border bg-oeg-surface py-12 sm:py-[72px]">
+    <div class="mx-auto flex w-[calc(100%-2rem)] max-w-[1120px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.12em] text-oeg-purple">
+          Colaboración
+        </p>
+        <h2 class="m-0 max-w-[760px] text-3xl font-bold text-oeg-ink">
+          Construyamos una red con perspectiva de género
+        </h2>
+      </div>
+      <a
+        class="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl border border-oeg-purple bg-oeg-purple px-[18px] font-bold text-white transition hover:bg-oeg-dark"
+        href="mailto:aimarin@uqroo.edu.mx"
+      >
+        <IconHeartHandshake size={18} stroke={1.7} />
+        Escribir al OEG <IconArrowRight size={17} stroke={1.7} />
+      </a>
+    </div>
+  </section> -->
+</BaseLayout>

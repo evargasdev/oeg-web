@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const team = [
   {
     initials: "AM",
+    imageUrl: "./images/perfil-alma.jpeg",
     name: "Dra. Alma Ivonne Marín Marín",
     affiliation: "Profesora investigadora · UQROO · Campus Playa del Carmen",
     bio: "Licenciada en Turismo, maestra y doctora en Ciencias Ambientales. Mi trabajo de investigación se desarrolla desde perspectivas críticas y feministas.",
@@ -18,13 +19,14 @@ const team = [
   },
   {
     initials: "MH",
+    imageUrl: "./images/perfil-pilar.jpeg",
     name: "Dra. María del Pilar Hernández Limonchi",
     affiliation: "Profesora investigadora · UQROO · Campus Playa del Carmen",
     bio: "Licenciada en Derecho, maestra en Administración Pública y doctora en Ciencias Sociales. Mi trabajo de investigación se desarrolla desde el enfoque sociojurídico con perspectiva de género.",
     lines: ["Género y Derecho Social"],
     email: "mp.hernandez.limonchi@uqroo.edu.mx",
     orcid: "https://orcid.org/0000-0001-6432-7502",
-    scholar: "https://scholar.google.ru/citations?user=XtM5fEUAAAAJ&hl=th",
+    scholar: "https://scholar.google.ru/citations?user=XtM5fEUAAAAJ&hl=es",
   },
 ];
 ---
@@ -145,7 +147,7 @@ const team = [
           <article class="flex flex-col overflow-hidden rounded-2xl border border-oeg-border bg-white">
             <header class="grid grid-cols-[96px_1fr] items-center gap-5 p-6">
               <div class="grid size-24 place-items-center rounded-xl bg-gray-100 font-extrabold text-oeg-dark">
-                {person.initials}
+                <img class="rounded-xl" src={person.imageUrl}/>
               </div>
               <div>
                 <h3 class="mb-1 font-bold text-oeg-ink">{person.name}</h3>
