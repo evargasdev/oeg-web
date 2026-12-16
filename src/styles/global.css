@@ -15,7 +15,7 @@
 	--color-oeg-manglar: #0f766e;
 	--color-oeg-amber: #b45309;
 	--font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-	--font-editorial: "Lora", Georgia, serif;
+	--font-editorial: Georgia, serif;
 }
 
 @layer base {
@@ -30,7 +30,7 @@
 
 	h1,
 	h2 {
-		font-family: "Lora", Georgia, serif;
+		font-family: Georgia, serif;
 	}
 
 	h1 {

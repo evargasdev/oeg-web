@@ -21,40 +21,58 @@ const nav = [
   { label: "Repositorio", href: "/repositorio", icon: IconBooks },
   { label: "Voces y memorias", href: "/voces-y-memorias", icon: IconMessages },
 ];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 ---
 
 <header
   id="site-header"
   class="group sticky top-0 z-50 border-b border-oeg-border bg-white/95 backdrop-blur"
 >
+  <!-- Barra principal -->
   <div class="mx-auto flex h-19 w-[calc(100%-2rem)] max-w-7xl items-center justify-between gap-4">
     <a
-      class="flex min-w-0 items-center gap-2.5"
+      class="flex min-w-0 items-center gap-3"
       href="/"
       aria-label="Ir al inicio"
     >
-      <span class="grid size-11 shrink-0 place-items-center rounded-xl text-[0.82rem] font-extrabold text-oeg-dark">
-        <img src="/images/logo-oeg.png" />
+      <span class="grid size-11.5 shrink-0 place-items-center rounded-xl p-1">
+        <img
+          src="/images/logo-oeg.png"
+          alt="Logotipo Observatorio de Estudios de Género"
+          class="max-h-full max-w-full object-contain"
+        />
       </span>
       <span class="grid min-w-0">
-        <strong class="text-lg leading-tight text-oeg-purple font-editorial">
+        <strong class="truncate text-base leading-tight text-oeg-purple font-editorial sm:text-lg">
           Observatorio de Estudios de Género
         </strong>
       </span>
     </a>
 
     <nav
-      class="hidden items-center gap-4 xl:flex"
+      class="hidden items-center gap-5 xl:flex"
       aria-label="Navegación principal"
     >
-      {nav.map(({ label, href, icon: Icon }) => (
-        <a
-          class="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-oeg-copy transition-colors hover:text-oeg-purple"
-          href={href}
-        >
-          {label}
-        </a>
-      ))}
+      {nav.map(({ label, href }) => {
+        const active = isActive(href);
+        return (
+          <a
+            href={href}
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "relative py-1 whitespace-nowrap text-[0.84rem] font-semibold transition-colors",
+              active
+                ? "text-oeg-purple after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-oeg-purple"
+                : "text-oeg-copy hover:text-oeg-purple",
+            ]}
+          >
+            {label}
+          </a>
+        );
+      })}
     </nav>
 
     <button
@@ -67,36 +85,53 @@ const nav = [
     </button>
   </div>
 
-  <div>
-    <dialog
-      id="mobile-menu"
-      class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-slate-950/40 xl:hidden"
-    >
-      <div class="border-b border-oeg-border bg-white shadow-xl">
-        <!-- Barra superior replicada dentro del dialog para mantener el botón X en el mismo lugar -->
-        <div class="mx-auto flex h-19 w-[calc(100%-2rem)] max-w-7xl items-center justify-between">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl text-[0.82rem] font-extrabold text-oeg-dark">
-            <img src="/images/logo-oeg.png" />
+  <dialog
+    id="mobile-menu"
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-slate-950/40 xl:hidden"
+  >
+    <div class="border-b border-oeg-border bg-white shadow-xl">
+      <div class="mx-auto flex h-19 w-[calc(100%-2rem)] max-w-7xl items-center justify-between">
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl p-1">
+          <img
+            src="/images/logo-oeg.png"
+            alt="Logotipo Observatorio de Estudios de Género"
+            class="max-h-full max-w-full object-contain"
+          />
+        </span>
+        <div class="text-center">
+          <span class="block text-xs font-bold tracking-wider text-oeg-purple uppercase">
+            OEG
           </span>
-          <span class="text-sm font-bold text-oeg-ink">Menú de navegación</span>
-          <button
-            id="menu-close"
-            class="grid size-11 place-items-center rounded-xl border border-oeg-border bg-white text-oeg-purple hover:bg-oeg-surface"
-            type="button"
-            aria-label="Cerrar menú de navegación"
-          >
-            <IconX size={23} stroke={1.75} />
-          </button>
+          <span class="text-xs font-medium text-oeg-muted">
+            Menú de navegación
+          </span>
         </div>
-
-        <nav
-          class="mx-auto max-h-[calc(100dvh-76px)] w-[calc(100%-2rem)] max-w-7xl overflow-y-auto pb-6"
-          aria-label="Navegación móvil"
+        <button
+          id="menu-close"
+          class="grid size-11 place-items-center rounded-xl border border-oeg-border bg-white text-oeg-purple hover:bg-oeg-surface"
+          type="button"
+          aria-label="Cerrar menú de navegación"
         >
-          {nav.map(({ label, href, icon: Icon }) => (
+          <IconX size={23} stroke={1.75} />
+        </button>
+      </div>
+
+      <nav
+        class="mx-auto max-h-[calc(100dvh-76px)] w-[calc(100%-2rem)] max-w-7xl overflow-y-auto pb-6"
+        aria-label="Navegación móvil"
+      >
+        {nav.map(({ label, href, icon: Icon }) => {
+          const active = isActive(href);
+          return (
             <a
-              class="flex min-h-14.5 items-center justify-between border-b border-oeg-border px-1 text-[0.95rem] font-semibold text-oeg-ink transition-colors hover:bg-oeg-surface"
               href={href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "flex min-h-14 items-center justify-between border-b border-oeg-border px-2 text-[0.95rem] font-semibold transition-colors",
+                active
+                  ? "bg-oeg-bone/70 text-oeg-purple"
+                  : "text-oeg-ink hover:bg-oeg-surface",
+              ]}
             >
               <span class="flex items-center gap-3">
                 <Icon size={20} stroke={1.7} class="text-oeg-purple" />
@@ -108,11 +143,11 @@ const nav = [
                 class="text-oeg-purple"
               />
             </a>
-          ))}
-        </nav>
-      </div>
-    </dialog>
-  </div>
+          );
+        })}
+      </nav>
+    </div>
+  </dialog>
 </header>
 
 <style is:global>

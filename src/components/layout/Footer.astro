@@ -1,39 +1,100 @@
----
----
+<footer class="border-t border-oeg-border bg-oeg-bone text-oeg-ink">
+  <div class="mx-auto w-[calc(100%-2rem)] max-w-280 py-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1.4fr_0.9fr] lg:items-start">
+      <div class="flex items-start gap-4">
+        <div class="flex size-20 shrink-0 items-center justify-center rounded-xl border border-oeg-border bg-white/70 p-2.5 shadow-2xs">
+          <img
+            src="/images/logo-uqroo.svg"
+            alt="Escudo de la Universidad Autónoma del Estado de Quintana Roo"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+        <div class="space-y-1">
+          <span class="block text-[0.68rem] font-bold tracking-widest text-oeg-purple uppercase">
+            Institución Académica
+          </span>
+          <p class="m-0 text-sm font-bold leading-snug text-oeg-ink">
+            Universidad Autónoma del Estado de Quintana Roo
+          </p>
+        </div>
+      </div>
 
-<footer class="border-t border-oeg-border bg-oeg-bone">
-  <div class="mx-auto grid min-h-45 w-[calc(100%-2rem)] max-w-280 grid-cols-1 items-center gap-7 py-9 md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto]">
-    <div class="flex items-center gap-3">
-      <div class="grid size-19 shrink-0 place-items-center rounded-xl border-violet-300 text-xs font-extrabold text-oeg-dark">
-        <img src="/images/logo-uqroo.svg" />
+      <!-- Bloque 2: Entidad / Proyecto -->
+      <div class="flex items-start gap-4 lg:border-l lg:border-oeg-border lg:pl-8">
+        <div class="flex size-20 shrink-0 items-center justify-center rounded-xl border border-oeg-border bg-white/70 p-2.5 shadow-2xs">
+          <img
+            src="/images/logo-oeg.png"
+            alt="Logotipo del Observatorio de Estudios de Género"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+        <div class="space-y-1">
+          <span class="block text-[0.68rem] font-bold tracking-widest text-oeg-purple uppercase">
+            Unidad de Investigación
+          </span>
+          <p class="m-0 text-sm font-bold leading-snug text-oeg-ink">
+            Observatorio de Estudios de Género
+          </p>
+        </div>
       </div>
-      <p class="m-0 text-[0.82rem] leading-relaxed">
-        <strong class="text-oeg-ink">
-          Universidad Autónoma del Estado de Quintana Roo
-        </strong>
-      </p>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="grid size-19 shrink-0 place-items-center rounded-xl border-violet-300 text-xs font-extrabold text-oeg-dark">
-        <img src="/images/logo-oeg.png" />
-      </div>
-      <p class="m-0 text-[0.82rem] leading-relaxed">
-        <strong class="text-oeg-ink">Observatorio de Estudios de Género</strong>
-      </p>
-    </div>
-    <div class="grid grid-cols-3 gap-3 text-xs font-semibold md:grid-cols-1 md:gap-2">
-      <a class="hover:text-oeg-purple" href="/quienes-somos">
-        Equipo
-      </a>
-      <a class="hover:text-oeg-purple" href="/vinculacion">
-        Vinculación
-      </a>
-      <a class="hover:text-oeg-purple" href="/voces-y-memorias">
-        Contacto editorial
-      </a>
+
+      <!-- Bloque 3: Enlaces Institucionales -->
+      <nav
+        aria-label="Enlaces institucionales"
+        class="space-y-2.5 border-t border-oeg-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+      >
+        <h3 class="m-0 text-[0.7rem] font-bold tracking-widest text-oeg-muted uppercase">
+          Institucional
+        </h3>
+        <ul class="m-0 mt-2 list-none space-y-2 p-0 text-xs font-semibold">
+          <li>
+            <a
+              class="transition-colors hover:text-oeg-purple"
+              href="/quienes-somos"
+            >
+              Equipo académico
+            </a>
+          </li>
+          <li>
+            <a
+              class="transition-colors hover:text-oeg-purple"
+              href="/vinculacion"
+            >
+              Vinculación interinstitucional
+            </a>
+          </li>
+          <li>
+            <a
+              class="transition-colors hover:text-oeg-purple"
+              href="/voces-y-memorias"
+            >
+              Contacto editorial
+            </a>
+          </li>
+          <!-- <li>
+            <a class="transition-colors hover:text-oeg-purple" href="/aviso-privacidad">
+              Aviso de privacidad y resguardo
+            </a>
+          </li> -->
+        </ul>
+      </nav>
     </div>
   </div>
-  <div class="mx-auto w-[calc(100%-2rem)] max-w-280 border-t border-oeg-border py-4.5 text-xs text-oeg-muted">
-    © 2026 Observatorio de Estudios de Género · Todos los derechos reservados
+
+  <!-- Barra legal inferior -->
+  <div class="border-t border-oeg-border bg-black/[0.02]">
+    <div class="mx-auto flex w-[calc(100%-2rem)] max-w-280 flex-col gap-2 py-4 text-[0.75rem] text-oeg-muted sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0">
+        © 2026{" "}
+        <strong class="font-semibold text-oeg-ink">
+          Observatorio de Estudios de Género
+        </strong>
+        . Todos los derechos reservados.
+      </p>
+      <p class="m-0 text-[0.72rem]">
+        Plataforma de documentación académica y divulgación científica sin fines
+        de lucro.
+      </p>
+    </div>
   </div>
 </footer>
