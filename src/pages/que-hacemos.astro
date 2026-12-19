@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import {
   IconArrowRight,
   IconMicroscope,
@@ -44,8 +45,8 @@ const areas = [
 ---
 
 <BaseLayout
-  title="Qué hacemos"
-  description="Áreas de investigación, formación, divulgación y vinculación social del OEG"
+  title={PAGE_META.work.title}
+  description={PAGE_META.work.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">

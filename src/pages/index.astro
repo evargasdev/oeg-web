@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import {
   IconArrowRight,
   IconBook2,
@@ -9,7 +10,7 @@ import {
 } from "@tabler/icons-astro";
 ---
 
-<BaseLayout title="Inicio" description="Observatorio de Estudios de Género">
+<BaseLayout title={PAGE_META.home.title} description={PAGE_META.home.description}>
   <section class="border-b border-oeg-border py-12 sm:py-[72px]">
     <div class="mx-auto grid w-[calc(100%-2rem)] max-w-[1120px] items-center gap-10 lg:grid-cols-[1.12fr_.88fr] lg:gap-[54px]">
       <div>
@@ -115,7 +116,7 @@ import {
           <h3 class="mt-4 mb-2 font-bold text-oeg-ink">
             Espacio para próxima publicación
           </h3>
-          <p>Proximamente.</p>
+          <p>Próximamente.</p>
           <a
             class="inline-flex items-center gap-1 text-sm font-bold mt-4 text-oeg-dark hover:text-oeg-purple"
             href="/repositorio"
@@ -130,7 +131,7 @@ import {
           <h3 class="mt-4 mb-2 font-bold text-oeg-ink">
             Espacio para próximo informe
           </h3>
-          <p>Proximamente.</p>
+          <p>Próximamente.</p>
           <a
             class="inline-flex items-center gap-1 text-sm font-bold mt-4 text-oeg-dark hover:text-oeg-purple"
             href="/repositorio"

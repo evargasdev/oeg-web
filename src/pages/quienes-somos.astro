@@ -1,6 +1,7 @@
 ---
 import { IconExternalLink, IconMail } from "@tabler/icons-astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 const team = [
   {
     initials: "AM",
@@ -32,8 +33,8 @@ const team = [
 ---
 
 <BaseLayout
-  title="Quiénes somos"
-  description="Acerca del Observatorio de Estudios de Género y su equipo"
+  title={PAGE_META.about.title}
+  description={PAGE_META.about.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">

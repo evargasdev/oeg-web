@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import {
   IconArrowRight,
   IconBuildingCommunity,
@@ -8,8 +9,8 @@ import {
 ---
 
 <BaseLayout
-  title="Vinculación y redes"
-  description="Redes, colectivos e instituciones aliadas del Observatorio de Estudios de Género"
+  title={PAGE_META.networks.title}
+  description={PAGE_META.networks.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
@@ -45,7 +46,7 @@ import {
               <span>Logotipo aliado</span>
             </div>
             <h3 class="mb-2 font-bold text-oeg-ink">{partner.title}</h3>
-            <p class="m-0 text-sm">Proximamente.</p>
+            <p class="m-0 text-sm">Próximamente.</p>
           </article>
         ))}
       </div>

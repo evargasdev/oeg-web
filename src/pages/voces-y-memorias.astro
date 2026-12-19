@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import { IconArrowUpRight, IconCamera, IconMail } from "@tabler/icons-astro";
 ---
 
 <BaseLayout
-  title="Voces y memorias"
-  description="Relatos, saberes y memorias desde los territorios de Quintana Roo"
+  title={PAGE_META.voices.title}
+  description={PAGE_META.voices.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">

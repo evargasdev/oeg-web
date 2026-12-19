@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import {
   IconArrowRight,
   IconBuildingCommunity,
@@ -8,8 +9,8 @@ import {
 ---
 
 <BaseLayout
-  title="Formación"
-  description="Cursos, talleres, seminarios y otras actividades del Observatorio de Estudios de Género"
+  title={PAGE_META.training.title}
+  description={PAGE_META.training.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
@@ -42,7 +43,7 @@ import {
                 <span>Material de Apoyo</span>
               </div>
               <h3 class="mb-2 font-bold text-oeg-ink">{partner.title}</h3>
-              <p class="m-0 text-sm">Proximamente.</p>
+              <p class="m-0 text-sm">Próximamente.</p>
             </article>
           ),
         )}

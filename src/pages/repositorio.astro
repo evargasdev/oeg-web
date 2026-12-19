@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGE_META } from "../data/seo";
 import { IconFileTypePdf, IconSearch } from "@tabler/icons-astro";
 ---
 
 <BaseLayout
-  title="Repositorio digital"
-  description="Publicaciones, informes técnicos y tesis del Observatorio de Estudios de Género"
+  title={PAGE_META.repository.title}
+  description={PAGE_META.repository.description}
 >
   <section class="border-b border-oeg-border bg-oeg-surface py-10 sm:py-16">
     <div class="mx-auto w-[calc(100%-2rem)] max-w-[1120px]">
